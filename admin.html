@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - Bellezza</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-nav">
+                <h1>🎛️ لوحة التحكم - Bellezza</h1>
+                <div class="admin-controls">
+                    <button id="admin-theme-toggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="logout-btn" class="btn btn-danger">تسجيل الخروج</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <nav class="admin-menu">
+                <button class="menu-item active" onclick="switchTab('dashboard')">
+                    <i class="fas fa-chart-line"></i> لوحة المعلومات
+                </button>
+                <button class="menu-item" onclick="switchTab('products')">
+                    <i class="fas fa-box"></i> المنتجات
+                </button>
+                <button class="menu-item" onclick="switchTab('orders')">
+                    <i class="fas fa-shopping-bag"></i> الطلبات
+                </button>
+                <button class="menu-item" onclick="switchTab('customers')">
+                    <i class="fas fa-users"></i> العملاء
+                </button>
+                <button class="menu-item" onclick="switchTab('permissions')">
+                    <i class="fas fa-lock"></i> الصلاحيات
+                </button>
+                <button class="menu-item" onclick="switchTab('backup')">
+                    <i class="fas fa-database"></i> النسخ الاحتياطية
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2>لوحة المعلومات</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div>
+                            <p>إجمالي المنتجات</p>
+                            <h3 id="total-products">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🛒</div>
+                        <div>
+                            <p>الطلبات</p>
+                            <h3 id="total-orders">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div>
+                            <p>العملاء</p>
+                            <h3 id="total-customers">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div>
+                            <p>إجمالي المبيعات</p>
+                            <h3 id="total-sales">0 ر.س</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-section">
+                    <h3>آخر الطلبات</h3>
+                    <div id="recent-orders" class="orders-table-container">
+                        <!-- سيتم ملأها بـ JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products" class="tab-content">
+                <h2>إدارة المنتجات</h2>
+                <button class="btn btn-primary" onclick="toggleProductForm()">➕ إضافة منتج جديد</button>
+
+                <!-- Product Form -->
+                <div id="product-form-container" class="form-container hidden">
+                    <h3 id="product-form-title">إضافة منتج جديد</h3>
+                    <form id="product-form" class="product-form">
+                        <input type="text" id="product-name" placeholder="اسم المنتج" required>
+                        <textarea id="product-desc" placeholder="وصف المنتج" required></textarea>
+                        <input type="number" id="product-price" placeholder="السعر" min="0" required>
+                        <select id="product-category" required>
+                            <option value="">اختر الفئة</option>
+                            <option value="skincare">العناية بالبشرة</option>
+                            <option value="makeup">الماكياج</option>
+                            <option value="perfume">العطور</option>
+                        </select>
+                        <input type="url" id="product-image" placeholder="رابط صورة المنتج" required>
+                        <input type="number" id="product-stock" placeholder="الكمية المتاحة" min="0" required>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="product-submit-btn">إضافة</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleProductForm()">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Products List -->
+                <div id="products-list" class="products-table-container">
+                    <!-- سيتم ملأها بـ JavaScript -->
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders" class="tab-content">
+                <h2>إدارة الطلبات</h2>
+                <div class="orders-filters">
+                    <select id="order-status-filter" onchange="filterOrders()">
+                        <option value="">جميع الحالات</option>
+                        <option value="pending">قيد الانتظار</option>
+                        <option value="processing">قيد المعالجة</option>
+                        <option value="completed">مكتمل</option>
+                        <option value="cancelled">ملغي</option>
+                    </select>
+                </div>
+                <div id="orders-list" class="orders-table-container">
+                    <!-- سيتم ملأها بـ JavaScript -->
+                </div>
+            </div>
+
+            <!-- Customers Tab -->
+            <div id="customers" class="tab-content">
+                <h2>إدارة العملاء</h2>
+                <div id="customers-list" class="customers-table-container">
+                    <!-- سيتم ملأها بـ JavaScript -->
+                </div>
+            </div>
+
+            <!-- Permissions Tab -->
+            <div id="permissions" class="tab-content">
+                <h2>إدارة الصلاحيات</h2>
+                <div class="permissions-section">
+                    <h3>المسؤولون الحاليون</h3>
+                    <div id="admins-list" class="admins-list">
+                        <!-- سيتم ملأها بـ JavaScript -->
+                    </div>
+
+                    <h3 style="margin-top: 30px;">إضافة مسؤول جديد</h3>
+                    <form id="admin-form" class="admin-form">
+                        <input type="email" id="admin-email" placeholder="البريد الإلكتروني" required>
+                        <select id="admin-role" required>
+                            <option value="">اختر الدور</option>
+                            <option value="manager">مدير</option>
+                            <option value="assistant">مساعد مدير</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">إضافة مسؤول</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Backup Tab -->
+            <div id="backup" class="tab-content">
+                <h2>النسخ الاحتياطية</h2>
+                <div class="backup-section">
+                    <h3>خيارات الحفظ</h3>
+                    <div class="backup-options">
+                        <button class="btn btn-primary" onclick="createLocalBackup()">
+                            <i class="fas fa-download"></i> تحميل نسخة احتياطية محلية
+                        </button>
+                        <button class="btn btn-primary" onclick="createGitHubBackup()">
+                            <i class="fas fa-github"></i> حفظ على GitHub
+                        </button>
+                        <button class="btn btn-secondary" onclick="restoreFromBackup()">
+                            <i class="fas fa-upload"></i> استعادة نسخة احتياطية
+                        </button>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">سجل النسخ الاحتياطية</h3>
+                    <div id="backup-history" class="backup-history">
+                        <!-- سيتم ملأها بـ JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>تسجيل الدخول</h2>
+            <form id="login-form" class="login-form">
+                <input type="password" id="admin-password" placeholder="كلمة المرور الرئيسية" required>
+                <button type="submit" class="btn btn-primary">دخول</button>
+                <p class="hint">كلمة المرور الافتراضية: <code>1234</code></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>

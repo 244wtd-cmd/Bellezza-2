@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bellezza - متجر الجمال الفاخر</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>✨ Bellezza</h1>
+                    <p>متجر الجمال الفاخر</p>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="#orders">طلباتي</a></li>
+                        <li><a href="#crm-section">حسابي</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="cart-btn" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count" class="cart-count">0</span>
+                    </button>
+                    <a href="admin.html" class="admin-link" title="لوحة التحكم">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>استمتعي بـ جمال فاخر ✨</h2>
+                <p>منتجات عناية عالية الجودة من أفضل العلامات العالمية</p>
+                <button class="btn btn-primary" onclick="scrollTo('products')">تصفح المنتجات</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+            <div class="filters">
+                <input type="text" id="search" placeholder="ابحث عن منتج...">
+                <select id="category-filter">
+                    <option value="">جميع الفئات</option>
+                    <option value="skincare">العناية بالبشرة</option>
+                    <option value="makeup">الماكياج</option>
+                    <option value="perfume">العطور</option>
+                </select>
+            </div>
+            <div id="products-container" class="products-grid">
+                <!-- سيتم ملأها بـ JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>سلة التسوق</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items">
+                <!-- سيتم ملأها بـ JavaScript -->
+            </div>
+            <div class="cart-summary">
+                <p>المجموع: <strong id="cart-total">0 ر.س</strong></p>
+                <button class="btn btn-primary" onclick="proceedToCheckout()">إتمام الشراء</button>
+                <button class="btn btn-secondary" onclick="toggleCart()">متابعة التسوق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Form -->
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إتمام الطلب</h3>
+                <button class="close-btn" onclick="closeCheckout()">&times;</button>
+            </div>
+            <form id="checkout-form" class="checkout-form">
+                <h4>بيانات العميل</h4>
+                <input type="text" id="customer-name" placeholder="الاسم الكامل" required>
+                <input type="email" id="customer-email" placeholder="البريد الإلكتروني" required>
+                <input type="tel" id="customer-phone" placeholder="رقم الهاتف (WhatsApp)" required>
+                <textarea id="customer-address" placeholder="العنوان" required></textarea>
+                
+                <h4>طريقة الدفع</h4>
+                <select id="payment-method" required>
+                    <option value="cod">الدفع عند الاستلام</option>
+                    <option value="transfer">التحويل البنكي</option>
+                </select>
+
+                <div class="order-summary">
+                    <p>إجمالي الطلب: <strong id="order-total">0 ر.س</strong></p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">تأكيد الطلب</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeCheckout()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Orders Section -->
+    <section id="orders" class="orders-section hidden">
+        <div class="container">
+            <h2 class="section-title">طلباتي</h2>
+            <div id="orders-container" class="orders-list">
+                <!-- سيتم ملأها بـ JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CRM Section -->
+    <section id="crm-section" class="crm-section hidden">
+        <div class="container">
+            <h2 class="section-title">حسابي</h2>
+            <div class="crm-content">
+                <div class="crm-card">
+                    <h3>بيانات حسابي</h3>
+                    <div id="customer-info">
+                        <p>لم تقم بأي عملية شراء بعد</p>
+                    </div>
+                </div>
+                <div class="crm-card">
+                    <h3>سجل النشاط</h3>
+                    <div id="activity-log">
+                        <!-- سيتم ملأها بـ JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Bellezza - جميع الحقوق محفوظة</p>
+            <p>تم بناء هذا المتجر بـ ❤️ باستخدام HTML5, CSS3, JavaScript</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
